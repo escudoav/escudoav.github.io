@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escudo.A.V</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06100c;--bg2:#0b1813;--card:#0f1f19;--card2:#132a21;--line:#1f3a2e;--ink:#e8f3ee;--mut:#93ab9f;--g:#22c55e;--g2:#4ade80;--gd:#15803d;--r:#ef4444;--r2:#fca5a5;--o:#f59e0b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+a{color:var(--g2)}
+p{margin:0 0 12px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:68ch;margin-top:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:Consolas,"Cascadia Mono",monospace;font-size:13.5px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(6,16,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Sora,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:28px;height:28px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card)}
+.navdl{flex:none;background:var(--g);color:#04140b;font-weight:700;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;min-height:40px}
+@media(max-width:700px){.navdl{display:none}}
+/* portada */
+.hero{background:radial-gradient(1200px 600px at 75% 30%,#0f3a26 0%,transparent 60%),linear-gradient(180deg,#06100c,#081510);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#2a1a05;color:#fcd34d;border:1px solid #6b4a10;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;letter-spacing:-.02em;margin:18px 0 6px}
+.hero h1 b{color:var(--g)}
+.hero .sub{font-size:clamp(18px,2vw,22px);color:#cfe6da;max-width:34ch;margin:10px 0 26px}
+.dl{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,#34d46c,#16a34a);color:#03120a;border:0;border-radius:16px;padding:18px 26px;font:800 20px Sora,sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(34,197,94,.14),0 18px 50px -10px rgba(34,197,94,.55);text-align:left;min-height:64px}
+.dl small{display:block;font:600 13px Inter,sans-serif;opacity:.8}
+.dl svg{width:30px;height:30px;flex:none}
+.dl:hover{filter:brightness(1.06)}
+.dl:focus-visible,.navdl:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bbf7d0;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.dl{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(34,197,94,.06),0 18px 60px -8px rgba(34,197,94,.7)}}
+.warn{margin-top:18px;color:#fcd34d;font-size:14.5px;max-width:52ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+.figs div{font:800 30px Sora,sans-serif;color:var(--ink)}
+.figs span{display:block;font:500 13.5px Inter,sans-serif;color:var(--mut)}
+.art svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){.beam{animation:scan 3.6s ease-in-out infinite}}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(250px)}}
+/* capas */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:34px 0 8px;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.flow b{display:block;font:600 15px Sora,sans-serif;margin-bottom:4px}
+.flow p{color:var(--mut);font-size:14px;margin:0}
+.flow div:last-child{background:#0e2e1e;border-color:var(--gd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p{color:#c6d9cf;font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.chip.si{background:#0e3320;color:#86efac;border-color:#166534}.chip.no{background:#2b1212;color:var(--r2);border-color:#7f1d1d}.chip.parcial{background:#2a1f08;color:#fcd34d;border-color:#6b4a10}
+.meter{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13.5px;color:var(--mut);margin:12px 0}
+.bar{height:8px;background:#0a1712;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;margin-top:8px}
+.pc div{background:#0a1712;border-radius:10px;padding:10px}.pc b{display:block;font-size:13px}
+.esc{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:#d7ebe1}
+/* base de datos */
+#base{background:var(--bg2);border-block:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+input[type=search],input[type=text]{background:#06100c;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;width:100%}
+.tools .q{flex:1 1 320px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--g);color:#04140b;border-color:var(--g);font-weight:700}
+.count{color:var(--mut);font-size:14px;margin:16px 0 0}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:14px}
+.fam{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.fam .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fam h3 a{color:var(--ink);text-decoration:none}
+.dots{display:flex;gap:3px;flex:none;margin-top:6px}.dots i{width:9px;height:14px;border-radius:3px;background:#1e3a2c}.dots i.on{background:var(--r)}
+.fam .t{font-size:13.5px;color:var(--g2);font-weight:600}
+.fam p{margin:0;color:#c6d9cf;font-size:15px}
+.fam button.more{align-self:flex-start;background:none;border:0;color:var(--g2);font-weight:600;cursor:pointer;padding:8px 0;font-size:14.5px;min-height:44px}
+.det{display:none;border-top:1px solid var(--line);padding-top:10px}
+.fam.open .det{display:block}
+.det h4{font:600 14px Sora,sans-serif;margin:12px 0 4px;color:#fff}
+.det ul{margin:0;padding-left:20px;color:#c6d9cf;font-size:14.5px}
+.det li{margin:3px 0}
+.ind code{display:inline-block;background:#06100c;border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin:2px 4px 2px 0;color:#fda4af}
+.ind p{font-size:13.5px;color:var(--mut)}
+.loadmore{margin:22px auto 0;display:block;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 22px;font-size:15px;cursor:pointer;min-height:48px}
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.check{grid-template-columns:minmax(0,1fr)}}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ex button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 10px;font:13.5px Consolas,monospace;cursor:pointer;min-height:40px}
+.res{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--mut);border-radius:14px;padding:18px;min-height:150px}
+.res.v{border-left-color:var(--r)}.res.p{border-left-color:var(--o)}.res.ok{border-left-color:var(--g)}
+.res h3{margin-bottom:8px}.res p{color:#c6d9cf;font-size:15px}
+/* tipos y nombres */
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:26px}
+.types div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.types b{display:block;font:600 16px Sora,sans-serif;margin-bottom:4px}
+.types p{margin:6px 0 0;font-size:14.5px;color:#c6d9cf}
+.anat{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px;font:700 clamp(20px,3.4vw,40px) Consolas,"Cascadia Mono",monospace}
+.anat span{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.anat span em{display:block;font:500 13px Inter,sans-serif;color:var(--mut);font-style:normal;margin-top:4px}
+.a1{color:#fca5a5}.a2{color:#93c5fd}.a3{color:#86efac}.a4{color:#fcd34d}.a5{color:#d8b4fe}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13.5px}
+td code{color:var(--g2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.tl{position:relative;margin-top:30px;display:grid;gap:12px}
+.tl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;align-items:baseline}
+.tl b{font:800 22px Sora,sans-serif;color:var(--g)}
+.tl p{margin:0;color:#c6d9cf}.tl strong{color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:10px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+details p{color:#c6d9cf}
+.cta{background:linear-gradient(120deg,#0f3a26,#06100c 70%);border-top:1px solid var(--line)}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.cta .in{grid-template-columns:minmax(0,1fr)}}
+.req{color:var(--mut);font-size:14.5px}.req li{margin:4px 0}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:min(520px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog button{background:var(--g);color:#04140b;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;margin-top:10px}
+.loading{color:var(--mut);margin-top:14px}
+[hidden]{display:none!important}
+/* novedades */
+.newv{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:#0e3320;color:#86efac;border:1px solid #166534;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.newv i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+@media (prefers-reduced-motion:no-preference){.newv i{animation:blink 1.6s ease-in-out infinite}}
+@keyframes blink{50%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+.vers{display:grid;gap:14px;margin-top:28px}
+.ver{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px}
+@media(max-width:640px){.ver{grid-template-columns:minmax(0,1fr)}}
+.ver b{font:800 26px Sora,sans-serif;color:var(--ink)}.ver small{display:block;color:var(--mut);font-size:13.5px}
+.ver ul{margin:8px 0 0;padding-left:20px;color:#c6d9cf;font-size:15px}.ver li{margin:4px 0}
+.ver.top{border-color:var(--g);background:linear-gradient(135deg,#0f3a26,var(--card) 60%);box-shadow:0 20px 60px -30px rgba(34,197,94,.7)}
+.ver .dl{margin-top:14px;padding:12px 18px;font-size:16px;min-height:52px;animation:none}
+/* reseñas */
+#resenas{background:radial-gradient(900px 400px at 15% 0%,#3a2a05 0%,transparent 60%),var(--bg2);border-block:1px solid var(--line)}
+.rtop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:860px){.rtop{grid-template-columns:minmax(0,1fr)}}
+.score{background:var(--card);border:1px solid #6b4a10;border-radius:18px;padding:24px}
+.score .big{font:800 clamp(56px,8vw,88px)/1 Sora,sans-serif;color:#fde68a}
+.st{color:#fbbf24;letter-spacing:2px;font-size:22px}.st .off{color:#3a3320}
+.dist{display:grid;grid-template-columns:3.5em minmax(0,1fr) 2.5em;gap:6px 10px;align-items:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.dist .bar i{background:#fbbf24}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pick{display:flex;gap:4px;margin:6px 0 12px}
+.pick button{background:none;border:0;font-size:40px;line-height:1;color:#3a3320;cursor:pointer;padding:2px;min-width:44px;min-height:44px}
+.pick button.on{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.55)}
+@media (prefers-reduced-motion:no-preference){.pick button{transition:transform .12s}.pick button:hover{transform:scale(1.15)}}
+textarea{background:#06100c;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:16px/1.5 Inter,sans-serif;width:100%;min-height:110px;resize:vertical}
+.form .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.form .row input{flex:1 1 200px;width:auto}
+.btnr{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1c1303;border:0;border-radius:12px;padding:12px 20px;font:800 16px Sora,sans-serif;cursor:pointer;min-height:48px}
+.btnr:disabled{opacity:.5;cursor:default}
+.msg{font-size:14px;color:var(--mut);margin-top:10px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:26px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px Sora,sans-serif;color:#1c1303;background:#fbbf24;flex:none}
+.rev .who b{display:block}.rev .who small{color:var(--mut);font-size:13px}
+.rev p{margin:0;color:#d7ebe1;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rev .del{align-self:flex-start;background:none;border:0;color:var(--r2);cursor:pointer;font-size:13.5px;padding:6px 0;min-height:36px}
+.empty{background:var(--card);border:1px dashed #6b4a10;border-radius:16px;padding:26px;text-align:center;color:var(--mut);margin-top:26px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Secciones">
+ <div class="in">
+  <a class="brand" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 93 17 90 55 50 97 10 55 7 17Z" fill="#22c55e"/><path d="M50 11 85 22 82.5 53 50 88 17.5 53 15 22Z" fill="#38d373"/><path d="M31 50 45 64 70 37" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Escudo.A.V</a>
+  <div class="links scroll">
+   <a href="#como-funciona">Cómo funciona</a><a href="#base">Base de datos</a><a href="#comprobar">Comprobar</a><a href="#tipos">Tipos</a><a href="#nombres">Nombres</a><a href="#senales">Señales</a><a href="#consejos">Consejos</a><a href="#preguntas">Preguntas</a><a href="#novedades">Novedades</a><a href="#resenas">Reseñas</a>
+  </div>
+  <button class="navdl" data-dl type="button">Descargar</button>
+ </div>
+</nav>
+
+<header class="band hero" id="inicio">
+ <div class="in">
+  <div>
+   <span class="badge">Versión de prueba · con IA · gratis</span><span class="newv" id="newv" hidden><i></i><span id="newvt"></span></span>
+   <h1>Escudo<b>.A.V</b></h1>
+   <p class="sub">El antivirus que te explica lo que encuentra: qué es, qué hace y qué hacer, con una base de datos abierta de familias de malware.</p>
+   <button class="dl" data-dl type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span>Descargar Escudo para Windows<small>Instalar Escudo.exe · Windows 10 y 11 · con IA</small></span></button>
+   <p class="warn">Versión de prueba: no es 100 % exacta. Puede dejar pasar algún virus o avisar de un archivo bueno. Úsala junto a Microsoft Defender, nunca en su lugar.</p>
+   <div class="figs" id="figs"><div>130+<span>familias de malware</span></div><div>30+<span>tipos de amenaza</span></div><div>9<span>capas de análisis</span></div></div>
+  </div>
+  <div class="art" aria-label="Ilustración: archivos pasando por el escudo; dos se detectan como virus">
+   <svg viewBox="0 0 560 520" role="img">
+    <title>Escudo analizando archivos</title>
+    <defs>
+     <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+     <linearGradient id="sh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#052e16"/></linearGradient>
+     <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac" stop-opacity="0"/><stop offset=".5" stop-color="#86efac" stop-opacity=".55"/><stop offset="1" stop-color="#86efac" stop-opacity="0"/></linearGradient>
+     <clipPath id="clip"><path d="M330 40 500 95 490 290 330 470 170 290 160 95Z"/></clipPath>
+    </defs>
+    <ellipse cx="330" cy="490" rx="170" ry="18" fill="#000" opacity=".45"/>
+    <path d="M330 40 500 95 490 290 330 470 170 290 160 95Z" fill="url(#sh)"/>
+    <path d="M330 40 500 95 490 290 330 470Z" fill="#000" opacity=".18"/>
+    <path d="M330 72 470 117 462 280 330 430 198 280 190 117Z" fill="url(#sh2)"/>
+    <g clip-path="url(#clip)"><rect class="beam" x="150" y="60" width="360" height="60" fill="url(#bm)"/></g>
+    <path d="M262 250 314 302 404 204" stroke="#bbf7d0" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M168 96 330 40" stroke="#bbf7d0" stroke-width="3" opacity=".7"/>
+    <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+     <g transform="translate(18 70)"><path d="M0 0h52l18 18v70H0Z" fill="#e2e8f0"/><path d="M52 0v18h18" fill="#cbd5e1"/><rect x="10" y="32" width="44" height="6" rx="3" fill="#94a3b8"/><rect x="10" y="46" width="34" height="6" rx="3" fill="#94a3b8"/><rect x="-16" y="96" width="102" height="18" rx="9" fill="#0b1813"/><text x="35" y="109" fill="#93ab9f">foto.jpg</text><circle cx="62" cy="80" r="13" fill="#22c55e"/><path d="M56 80l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+     <g transform="translate(40 200)"><path d="M0 0h52l18 18v70H0Z" fill="#fee2e2"/><path d="M52 0v18h18" fill="#fecaca"/><rect x="10" y="32" width="44" height="6" rx="3" fill="#f87171"/><rect x="10" y="46" width="30" height="6" rx="3" fill="#f87171"/><rect x="-22" y="96" width="114" height="18" rx="9" fill="#2b1212"/><text x="35" y="109" fill="#fca5a5">cheat_free.exe</text><circle cx="62" cy="80" r="13" fill="#ef4444"/><text x="62" y="85.5" fill="#fff" font-size="15" font-weight="800">!</text></g>
+     <g transform="translate(18 330)"><path d="M0 0h52l18 18v70H0Z" fill="#e2e8f0"/><path d="M52 0v18h18" fill="#cbd5e1"/><rect x="10" y="32" width="44" height="6" rx="3" fill="#94a3b8"/><rect x="10" y="46" width="38" height="6" rx="3" fill="#94a3b8"/><rect x="-16" y="96" width="102" height="18" rx="9" fill="#0b1813"/><text x="35" y="109" fill="#93ab9f">trabajo.docx</text><circle cx="62" cy="80" r="13" fill="#22c55e"/><path d="M56 80l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></g>
+     <g transform="translate(92 446)"><rect width="200" height="40" rx="10" fill="#2b1212" stroke="#ef4444"/><text x="100" y="25" fill="#fca5a5">RedLine · ladrón de datos</text></g>
+    </g>
+    <path d="M112 244 C150 244 160 250 176 262" stroke="#ef4444" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+    <path d="M92 118 C130 118 150 130 172 150" stroke="#22c55e" stroke-width="3" fill="none" stroke-dasharray="6 6" opacity=".7"/>
+    <path d="M92 378 C130 378 160 350 190 320" stroke="#22c55e" stroke-width="3" fill="none" stroke-dasharray="6 6" opacity=".7"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="como-funciona">
+ <div class="in">
+  <h2>Un antivirus no es un solo detector: son muchas capas</h2>
+  <p class="lead">Ningún método encuentra todo. Los antivirus modernos combinan firmas de virus conocidos, reglas por patrones, análisis de comportamiento, inteligencia en la nube y aprendizaje automático. Esto es lo que hace Escudo con cada archivo, paso a paso.</p>
+  <div class="flow" id="flow"></div>
+  <div class="grid" id="capas"></div>
+ </div>
+</section>
+
+<section class="band" id="base">
+ <div class="in">
+  <h2>Base de datos Escudo.A.V</h2>
+  <p class="lead">Cada familia de malware que Escudo conoce: qué hace, cómo llega, cómo notar si te afectó y qué hacer. Cuando Escudo detecta algo, consulta esta misma base para explicártelo. La app lleva una copia dentro, así que funciona sin internet.</p>
+  <div class="tools">
+   <div class="q"><label for="q" class="sr" style="position:absolute;left:-9999px">Buscar familia</label><input id="q" type="search" placeholder="Buscar: RedLine, ransomware, Minecraft, Discord…" autocomplete="off"></div>
+  </div>
+  <div class="filters" id="filt" role="group" aria-label="Filtrar por grupo" style="margin-top:12px"></div>
+  <p class="count" id="count">Cargando la base de datos…</p>
+  <div class="fams" id="fams"></div>
+  <button class="loadmore" id="more" type="button" hidden>Ver más familias</button>
+ </div>
+</section>
+
+<section class="band" id="comprobar">
+ <div class="in check">
+  <div>
+   <h2>¿Es un virus? Compruébalo</h2>
+   <p class="lead">Pega el nombre que te ha dado tu antivirus (Microsoft Defender, Escudo u otro) y la base de datos te dice qué es.</p>
+   <label for="chk" style="display:block;font-weight:600;margin:18px 0 8px">Nombre de la amenaza</label>
+   <input id="chk" type="text" placeholder="Por ejemplo: Trojan:Win32/Wacatac.B!ml" autocomplete="off" spellcheck="false">
+   <div class="ex" id="exs"></div>
+  </div>
+  <div class="res" id="res" aria-live="polite"><h3>Escribe un nombre</h3><p>El resultado aparecerá aquí: familia, tipo, peligro y qué hacer.</p></div>
+ </div>
+</section>
+
+<section class="band" id="tipos" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="in">
+  <h2>Tipos de malware, explicados sin tecnicismos</h2>
+  <p class="lead">El tipo dice qué quiere hacer el malware contigo. Las barras rojas marcan el peligro típico de cada tipo.</p>
+  <div class="types" id="tiposg"></div>
+ </div>
+</section>
+
+<section class="band" id="nombres">
+ <div class="in">
+  <h2>Cómo se lee el nombre de un virus</h2>
+  <p class="lead" id="defx">Microsoft Defender nombra las amenazas con el esquema CARO: Tipo:Plataforma/Familia.Variante!Sufijo.</p>
+  <div class="anat" aria-label="Partes del nombre Trojan:Win32/Wacatac.B!ml">
+   <span class="a1">Trojan<em>tipo: troyano</em></span><span>:</span><span class="a2">Win32<em>plataforma: Windows</em></span><span>/</span><span class="a3">Wacatac<em>familia</em></span><span>.</span><span class="a4">B<em>variante</em></span><span class="a5">!ml<em>aprendizaje automático</em></span>
+  </div>
+  <p class="lead" id="sufnota" style="font-size:15px"></p>
+ </div>
+</section>
+
+<section class="band" id="senales" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="in">
+  <h2>Las señales que vigila Escudo</h2>
+  <p class="lead">Cada cosa sospechosa que Escudo puede ver en un archivo o un comando, con su explicación y su código en MITRE ATT&amp;CK, el catálogo mundial de técnicas de ataque.</p>
+  <div class="scroll" style="margin-top:24px"><table class="stack"><thead><tr><th>Señal</th><th>Qué significa</th><th>MITRE</th></tr></thead><tbody id="sen"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="consejos">
+ <div class="in">
+  <h2>Cómo no infectarte (casi nunca)</h2>
+  <p class="lead">La mayoría de infecciones en PCs de casa empiezan igual: un crack, un cheat, un mod o un «programa gratis». Estos hábitos evitan casi todas.</p>
+  <div class="grid" id="cons"></div>
+  <h2 style="margin-top:64px;font-size:clamp(24px,3vw,34px)">Falsos positivos: cuándo un aviso puede ser un error</h2>
+  <div class="grid" id="fps"></div>
+  <h2 style="margin-top:64px;font-size:clamp(24px,3vw,34px)">50 años de virus en 18 momentos</h2>
+  <div class="tl" id="hist"></div>
+ </div>
+</section>
+
+<section class="band" id="preguntas" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="in">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq" style="margin-top:22px"></div>
+  <h2 style="margin-top:56px;font-size:clamp(24px,3vw,34px)">Glosario</h2>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Palabra</th><th>Qué es</th></tr></thead><tbody id="glo"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="novedades">
+ <div class="in">
+  <h2>Novedades</h2>
+  <p class="lead">Cada vez que Escudo se actualiza aparece aquí, lista para descargar. La app también te avisa sola cuando hay una versión nueva.</p>
+  <div class="vers" id="vers"><p class="loading">Cargando versiones…</p></div>
+ </div>
+</section>
+
+<section class="band" id="resenas">
+ <div class="in">
+  <h2>Reseñas de quienes usan Escudo</h2>
+  <p class="lead">Opiniones reales de personas que lo han probado. ¿Lo usas? Cuéntalo: tu reseña sale aquí al momento.</p>
+  <div class="rtop">
+   <div class="score" aria-live="polite">
+    <div class="big" id="rmedia">–</div>
+    <div class="st" id="rstars" aria-hidden="true"></div>
+    <div class="msg" id="rcount">Cargando reseñas…</div>
+    <div class="dist" id="rdist"></div>
+   </div>
+   <form class="form" id="rform" novalidate>
+    <h3>Deja tu reseña</h3>
+    <div class="pick" id="pick" role="radiogroup" aria-label="Puntuación de 1 a 5 estrellas"></div>
+    <label for="rtexto" style="position:absolute;left:-9999px">Tu opinión</label>
+    <textarea id="rtexto" maxlength="600" placeholder="¿Qué te ha parecido? ¿Te avisó de algo? ¿Qué mejorarías?"></textarea>
+    <div class="row">
+     <label for="rnombre" style="position:absolute;left:-9999px">Tu nombre o apodo</label>
+     <input id="rnombre" type="text" maxlength="40" placeholder="Tu nombre o apodo (opcional)" autocomplete="nickname">
+     <button class="btnr" id="rbtn" type="submit" disabled>Publicar reseña</button>
+    </div>
+    <p class="msg" id="rmsg">Tu reseña la verán todas las personas que puedan abrir esta página. Puedes cambiarla cuando quieras.</p>
+   </form>
+  </div>
+  <div class="revs" id="revs"></div>
+  <div class="form" id="gisc" hidden style="margin-top:26px">
+   <h3>Deja tu reseña</h3>
+   <p class="msg" style="margin-top:6px">Entra con tu cuenta de GitHub (gratis) y escribe qué te ha parecido. Empieza con tus estrellas, por ejemplo «★★★★★», y cuenta tu experiencia. Las reseñas salen aquí para todo el mundo.</p>
+   <div id="giscus-box" style="margin-top:14px"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cta" id="descargar">
+ <div class="in">
+  <div>
+   <h2>Protege tu PC con Escudo</h2>
+   <p class="lead">Vigila descargas, USB, programas y comandos en tiempo real, para el ransomware con archivos trampa, tiene su propia IA (redes neuronales) y te explica cada alerta con la base de datos Escudo.A.V. El instalador lo prepara todo con una pantalla de carga.</p>
+   <button class="dl" data-dl type="button" style="margin-top:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span>Descargar Instalar Escudo.exe<small>Versión de prueba 3.3 · gratis</small></span></button>
+  </div>
+  <ul class="req">
+   <li>Windows 10 u 11 de 64 bits.</li>
+   <li>Funciona junto a Microsoft Defender (no lo sustituye).</li>
+   <li>Al ser una versión de prueba sin firma digital, Windows puede avisar al abrirla: pulsa «Más información» y «Ejecutar de todas formas» solo si la bajaste de esta web.</li>
+   <li>Versión de prueba: no es 100 % exacta.</li>
+  </ul>
+ </div>
+</section>
+
+<footer>
+ <div class="in">Escudo.A.V · base de datos <span id="ver">—</span> · Versión de prueba con fines educativos y de protección personal. No garantiza detectar todas las amenazas. Los nombres de familias de malware se usan solo para identificarlas.</div>
+</footer>
+
+<dialog id="dlg">
+ <h3>Descarga casi lista</h3>
+ <p style="color:#c6d9cf;margin-top:10px">La versión de prueba de Escudo estará disponible para descargar aquí muy pronto.</p>
+ <form method="dialog"><button>Entendido</button></form>
+</dialog>
+
+<script>
+{
+// Enlace del .exe: pon aquí la dirección cuando lo subas (por ejemplo a GitHub Releases).
+let DESCARGA = "";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GRUPOS = {todos:"Todas", ladrones:"Ladrones de datos", rat:"Control remoto y herramientas", ransomware:"Ransomware", cargadores:"Cargadores, gusanos y virus", otros:"Mineros, cheats y estafas"};
+let KB = null, grupo = "todos", shown = 24, list = [];
+
+for (const b of document.querySelectorAll("[data-dl]")) b.addEventListener("click", () => {
+  if (DESCARGA) location.href = DESCARGA; else $("#dlg").showModal();
+});
+
+const dots = n => '<span class="dots" aria-label="Peligro ' + n + ' de 5">' + [1,2,3,4,5].map(i => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("") + "</span>";
+const ul = a => a && a.length ? "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+const dec = s => { try { return atob(s); } catch (e) { return ""; } };
+
+function famHTML(f) {
+  const t = KB.tipos[f.tipo] || {};
+  const ind = (f.ind || []).map(i => {
+    const c = i.c.map(dec), y = (i.y || []).map(dec);
+    return '<div class="ind"><p>Salta si aparecen ' + i.min + " de estos rastros" + (y.length ? " y " + i.min_y + " de los segundos" : "") + (i.pe ? " (solo en programas .exe/.dll)" : "") + " · " + i.pts + " puntos</p>" +
+      c.map(s => "<code>" + esc(s) + "</code>").join("") + (y.length ? "<p>y además:</p>" + y.map(s => "<code>" + esc(s) + "</code>").join("") : "") + "</div>";
+  }).join("");
+  return '<article class="fam" id="f-' + esc(f.id) + '"><div class="hd"><div><h3><a href="#f-' + esc(f.id) + '">' + esc(f.nombre) + '</a></h3><div class="t">' + esc(t.nombre || f.tipo) + (f.desde ? " · desde " + esc(f.desde) : "") + "</div></div>" + dots(f.peligro) + "</div>" +
+    "<p>" + esc(f.resumen) + "</p>" +
+    '<button class="more" type="button" aria-expanded="false">Ver ficha completa</button><div class="det">' +
+    "<h4>Qué hace</h4>" + ul(f.hace) + (f.llega ? "<h4>Cómo llega</h4>" + ul(f.llega) : "") + (f.senales ? "<h4>Señales de que te afectó</h4>" + ul(f.senales) : "") +
+    "<h4>Qué hacer</h4>" + ul([...(f.hacer || []), ...(t.hacer || [])].slice(0, 6)) +
+    (f.detecta ? "<h4>Cómo se detecta</h4>" + ul(f.detecta) : "") +
+    (ind ? "<h4>Rastros que busca Escudo</h4>" + ind : "") +
+    (f.alias && f.alias.length ? '<h4>Otros nombres</h4><p style="font-size:14px;color:var(--mut)">' + esc(f.alias.join(", ")) + "</p>" : "") + "</div></article>";
+}
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase();
+  list = KB.familias.filter(f => (grupo === "todos" || f.grupo === grupo) && (!q || [f.nombre, f.resumen, (f.alias || []).join(" "), (KB.tipos[f.tipo] || {}).nombre, f.tipo, ...(f.hace || []), ...(f.llega || [])].join(" ").toLowerCase().includes(q)));
+  $("#fams").innerHTML = list.slice(0, shown).map(famHTML).join("");
+  $("#count").textContent = list.length + (list.length === 1 ? " familia" : " familias") + (q || grupo !== "todos" ? " encontradas" : " en la base de datos");
+  $("#more").hidden = list.length <= shown;
+}
+
+$("#fams").addEventListener("click", e => {
+  const b = e.target.closest("button.more"); if (!b) return;
+  const card = b.closest(".fam"); const open = card.classList.toggle("open");
+  b.setAttribute("aria-expanded", open); b.textContent = open ? "Ocultar ficha" : "Ver ficha completa";
+});
+$("#more").addEventListener("click", () => { shown += 24; render(); });
+$("#q").addEventListener("input", () => { shown = 24; render(); });
+
+// ---- comprobador: la misma lógica que usa la app
+const toks = t => (t || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+let ALIAS = [];
+function findFamily(text) {
+  let best = null;
+  for (const tk of toks(text)) for (const [a, f] of ALIAS) if (tk === a || (a.length >= 6 && tk.startsWith(a))) if (!best || a.length > best[1]) best = [f, a.length];
+  return best ? best[0] : null;
+}
+function parseDef(text) {
+  const m = /\b([A-Za-z]{2,20}):([A-Za-z0-9_]{2,20})\/([A-Za-z0-9_\-]+)(?:\.([A-Za-z0-9]{1,6}))?(?:!([A-Za-z0-9]+))?/.exec(text || "");
+  if (!m) return null;
+  const d = KB.defender, [, ty, pl, fa, va, su] = m;
+  if (!(ty in d.tipos)) return null;
+  const parts = [d.tipos_es[ty] || ty];
+  if (d.plataformas[pl]) parts.push(d.plataformas[pl]);
+  parts.push("familia " + fa); if (va) parts.push("variante " + va);
+  if (su && d.sufijos[su.toLowerCase()]) parts.push(d.sufijos[su.toLowerCase()]);
+  return {tipo: d.tipos[ty], fam: fa, txt: parts.join(" · ")};
+}
+function findType(text) {
+  const low = (text || "").toLowerCase(), tk = new Set(toks(text));
+  for (const [k, t] of Object.entries(KB.tipos)) {
+    if (k === "desconocido") continue;
+    for (const c0 of t.claves || []) { const c = c0.toLowerCase();
+      if (/[^a-z0-9]/.test(c) ? low.includes(c) : c.length <= 4 ? tk.has(c) : low.includes(c)) return k; }
+  }
+  return null;
+}
+function check() {
+  const v = $("#chk").value.trim(), r = $("#res");
+  if (!v) { r.className = "res"; r.innerHTML = "<h3>Escribe un nombre</h3><p>El resultado aparecerá aquí: familia, tipo, peligro y qué hacer.</p>"; return; }
+  const d = parseDef(v); let f = findFamily(v) || (d && findFamily(d.fam));
+  const tk = (f && f.tipo) || (d && d.tipo) || findType(v); const t = KB.tipos[tk];
+  if (f) {
+    r.className = "res " + (f.peligro >= 4 ? "v" : f.peligro ? "p" : "ok");
+    r.innerHTML = "<h3>" + (f.tipo === "prueba" ? "Archivo de prueba: no es peligroso" : "Sí: es " + esc(f.nombre)) + "</h3>" + dots(f.peligro) +
+      "<p style='margin-top:10px'><b>" + esc((t || {}).nombre || "") + ".</b> " + esc(f.resumen) + "</p>" + (d ? "<p style='color:var(--mut)'>" + esc(d.txt) + "</p>" : "") +
+      "<p><b>Qué hacer:</b> " + esc([...(f.hacer || []), ...((t || {}).hacer || [])][0] || "") + "</p><p><a href='#f-" + esc(f.id) + "' data-go='" + esc(f.id) + "'>Ver la ficha completa</a></p>";
+  } else if (t) {
+    r.className = "res " + (t.peligro >= 4 ? "v" : "p");
+    r.innerHTML = "<h3>No conocemos la familia, pero es " + esc(t.nombre.toLowerCase()) + "</h3>" + dots(t.peligro) + "<p style='margin-top:10px'>" + esc(t.explica.join(" ")) + "</p>" + (d ? "<p style='color:var(--mut)'>" + esc(d.txt) + "</p>" : "") + "<p><b>Qué hacer:</b> " + esc((t.hacer || [])[0] || "") + "</p>";
+  } else {
+    r.className = "res";
+    r.innerHTML = "<h3>No está en la base de datos</h3><p>No reconocemos ese nombre. Si te lo dio un antivirus, lo más seguro es poner el archivo en cuarentena y analizarlo también con Microsoft Defender.</p>";
+  }
+}
+$("#chk").addEventListener("input", check);
+$("#res").addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  e.preventDefault(); grupo = "todos"; $("#q").value = ""; shown = 999; render(); paintFilters();
+  const el = document.getElementById("f-" + a.dataset.go); if (el) { el.classList.add("open"); el.scrollIntoView({behavior: "smooth"}); }
+});
+["Trojan:Win32/Wacatac.B!ml", "PWS:MSIL/RedLine.B!MTB", "Ransom:Win32/StopCrypt", "HackTool:Win32/AutoKMS", "Backdoor:MSIL/AsyncRAT", "fractureiser"].forEach(x => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = x;
+  b.addEventListener("click", () => { $("#chk").value = x; check(); }); $("#exs").appendChild(b);
+});
+
+function paintFilters() {
+  $("#filt").innerHTML = Object.entries(GRUPOS).map(([k, n]) => '<button type="button" data-g="' + k + '" aria-pressed="' + (k === grupo) + '">' + esc(n) + "</button>").join("");
+}
+$("#filt").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; grupo = b.dataset.g; shown = 24; paintFilters(); render(); });
+
+function fill() {
+  const w = KB.web;
+  $("#figs").innerHTML = [[KB.familias.length, "familias de malware"], [Object.keys(KB.tipos).length, "tipos de amenaza"], [KB.senales.length, "señales que vigila"], [KB.familias.filter(f => f.ind).length, "familias con reglas propias"]].map(([n, l]) => "<div>" + n + "<span>" + l + "</span></div>").join("");
+  $("#flow").innerHTML = w.flujo.map(s => "<div><b>" + esc(s.paso) + "</b><p>" + esc(s.texto) + "</p></div>").join("");
+  const est = {si: "En Escudo: sí", no: "En Escudo: todavía no", parcial: "En Escudo: en parte"};
+  $("#capas").innerHTML = w.capas.map(c => '<div class="card"><h3>' + esc(c.titulo) + '</h3><div style="margin:10px 0"><span class="chip ' + c.escudo + '">' + est[c.escudo] + "</span></div><p>" + esc(c.texto) + '</p><div class="meter"><span>Fiabilidad</span><span class="bar"><i style="width:' + c.fiable * 20 + '%"></i></span><span>Rapidez</span><span class="bar"><i style="width:' + c.rapido * 20 + '%"></i></span></div><div class="pc"><div><b>A favor</b>' + esc(c.pros) + "</div><div><b>En contra</b>" + esc(c.contras) + '</div></div><p class="esc">' + esc(c.en_escudo) + "</p></div>").join("");
+  $("#tiposg").innerHTML = Object.values(KB.tipos).map(t => "<div><b>" + esc(t.nombre) + "</b>" + dots(t.peligro) + "<p>" + esc(t.corto) + "</p></div>").join("");
+  $("#defx").textContent = KB.defender.explica;
+  $("#sufnota").textContent = KB.defender.nota_sufijos;
+  $("#sen").innerHTML = KB.senales.map(s => "<tr><td><b>" + esc(s.titulo) + "</b></td><td>" + esc(s.explica) + "</td><td>" + (s.mitre ? "<code>" + esc(s.mitre) + "</code>" : "") + "</td></tr>").join("");
+  $("#cons").innerHTML = w.consejos.map(c => '<div class="card"><h3>' + esc(c.t) + "</h3><p style='margin-top:8px'>" + esc(c.d) + "</p></div>").join("");
+  $("#fps").innerHTML = w.falsos_positivos.map(c => '<div class="card"><h3>' + esc(c.titulo) + "</h3><p style='margin-top:8px'>" + esc(c.texto) + "</p></div>").join("");
+  $("#hist").innerHTML = w.historia.map(h => "<div><b>" + esc(h.a) + "</b><p><strong>" + esc(h.t) + ".</strong> " + esc(h.d) + "</p></div>").join("");
+  $("#faq").innerHTML = w.faq.map(f => "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>").join("");
+  $("#glo").innerHTML = w.glosario.map(g => "<tr><td><b>" + esc(g.t) + "</b></td><td>" + esc(g.d) + "</td></tr>").join("");
+  $("#ver").textContent = "versión " + KB.version + " (" + KB.fecha + ")";
+  ALIAS = [];
+  for (const f of KB.familias) { if (f.id.endsWith("_generico")) continue;
+    for (const a of [f.id.replace(/_/g, ""), ...(f.alias || [])]) { const k = String(a).toLowerCase().replace(/[^a-z0-9]/g, ""); if (k.length >= 3) ALIAS.push([k, f]); } }
+  paintFilters(); render();
+  if (location.hash.startsWith("#f-")) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.classList.add("open"); el.scrollIntoView(); } }
+}
+
+// ---- versiones: version.json se escribe en cada compilación de Escudo
+const fmtFecha = f => { if (!f) return ""; const d = new Date(f + "T12:00:00"); return isNaN(d) ? f : d.toLocaleDateString("es", {day: "numeric", month: "long", year: "numeric"}); };
+fetch("version.json").then(r => r.json()).then(v => {
+  if (typeof v.descarga === "string" && v.descarga.startsWith("https://")) DESCARGA = v.descarga;
+  $("#newvt").textContent = "Nueva versión " + v.version + " · ya se puede descargar";
+  $("#newv").hidden = false;
+  $("#vers").innerHTML = (v.historial || []).map((h, i) => '<article class="ver' + (i ? "" : " top") + '"><div><b>' + esc(h.version) + "</b><small>" + (i ? "" : "La más nueva · ") + esc(fmtFecha(h.fecha)) + "</small></div><div><h3>" + esc(h.titulo) + "</h3>" + ul(h.cambios) +
+    (i ? "" : '<button class="dl" data-dl type="button"><span>Descargar ' + esc(v.archivo || "Escudo") + "<small>Versión " + esc(v.version) + (v.tamano_mb ? " · " + esc(v.tamano_mb) + " MB" : "") + "</small></span></button>") + "</div></article>").join("");
+  for (const b of document.querySelectorAll("#vers [data-dl]")) b.addEventListener("click", () => { if (DESCARGA) location.href = DESCARGA; else $("#dlg").showModal(); });
+}).catch(() => { $("#vers").innerHTML = '<p class="loading">No se pudo cargar la lista de versiones.</p>'; });
+
+// ---- reseñas reales (se guardan en la base de datos de la página; nunca hay reseñas inventadas)
+const estrellas = n => "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + "</span>";
+let nota = 0, miId = null, puedoBorrar = false, lista = [];
+$("#pick").innerHTML = [1, 2, 3, 4, 5].map(i => '<button type="button" role="radio" aria-checked="false" aria-label="' + i + ' estrella' + (i > 1 ? "s" : "") + '" data-n="' + i + '">★</button>').join("");
+function pintaPick() { for (const b of $("#pick").children) { const on = +b.dataset.n <= nota; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(+b.dataset.n === nota)); } }
+$("#pick").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; nota = +b.dataset.n; pintaPick(); listo(); });
+const listo = () => { $("#rbtn").disabled = !(nota && $("#rtexto").value.trim().length >= 3 && miId); };
+$("#rtexto").addEventListener("input", listo);
+function pintaResenas() {
+  const n = lista.length;
+  const media = n ? lista.reduce((a, r) => a + r.estrellas, 0) / n : 0;
+  $("#rmedia").textContent = n ? media.toFixed(1).replace(".", ",") : "–";
+  $("#rstars").innerHTML = estrellas(Math.round(media));
+  $("#rcount").textContent = n ? n + (n === 1 ? " reseña" : " reseñas") : "Todavía no hay reseñas";
+  $("#rdist").innerHTML = [5, 4, 3, 2, 1].map(k => { const c = lista.filter(r => r.estrellas === k).length; return "<span>" + k + " ★</span><span class='bar'><i style='width:" + (n ? c / n * 100 : 0) + "%'></i></span><span>" + c + "</span>"; }).join("");
+  $("#revs").innerHTML = n ? lista.map(r => '<article class="rev"><div class="who"><span class="av">' + esc((r.nombre || "?").trim().charAt(0).toUpperCase() || "?") + "</span><div><b>" + esc(r.nombre || "Usuario de Escudo") + "</b><small>" + esc(new Date(r.t).toLocaleDateString("es")) + (r.version ? " · Escudo " + esc(r.version) : "") + '</small></div></div><div class="st" aria-label="' + r.estrellas + ' de 5">' + estrellas(r.estrellas) + "</div><p>" + esc(r.texto) + "</p>" + (puedoBorrar || r.id === miId ? '<button class="del" type="button" data-del="' + esc(r.id) + '">Quitar reseña</button>' : "") + "</article>").join("")
+    : '<div class="empty" style="grid-column:1/-1"><b style="color:#fde68a;font:700 20px Sora,sans-serif">Sé la primera persona en opinar</b><br>Elige tus estrellas arriba y cuéntanos qué tal te va con Escudo.</div>';
+}
+// En la web pública (GitHub Pages) las reseñas van con giscus: se guardan en las «Discussions» del repositorio
+const GISCUS = {repo: "escudoav/escudoav.github.io", repoId: "", category: "General", categoryId: ""};
+function resenasGitHub() {
+  $(".rtop").hidden = true; $("#revs").hidden = true; $("#gisc").hidden = false;
+  if (!GISCUS.repoId || !GISCUS.categoryId) { $("#giscus-box").innerHTML = '<p class="msg">Las reseñas se activarán en unos minutos.</p>'; return; }
+  const sc = document.createElement("script");
+  sc.src = "https://giscus.app/client.js"; sc.async = true; sc.crossOrigin = "anonymous";
+  const cfg = {repo: GISCUS.repo, "repo-id": GISCUS.repoId, category: GISCUS.category, "category-id": GISCUS.categoryId,
+    mapping: "specific", term: "Reseñas de Escudo", strict: "1", "reactions-enabled": "1", "emit-metadata": "0",
+    "input-position": "top", theme: "transparent_dark", lang: "es", loading: "lazy"};
+  for (const [k, v] of Object.entries(cfg)) sc.setAttribute("data-" + k, v);
+  $("#giscus-box").appendChild(sc);
+}
+pintaPick(); pintaResenas();
+(async () => {
+  const C = window.claude;
+  if (!C || !C.use) { resenasGitHub(); return; }
+  const db = C && C.use ? await C.use("db") : null;
+  const user = C && C.use ? await C.use("user") : null;
+  if (!db || !user) { resenasGitHub(); return; }
+  try { miId = await user.id(); } catch (e) { miId = null; }
+  try { puedoBorrar = !!(await user.canEdit()); } catch (e) {}
+  const timer = setTimeout(() => { $("#rcount").textContent = "Las reseñas tardan en cargar…"; }, 10000);
+  db.collection("resenas").onSnapshot(snap => {
+    clearTimeout(timer);
+    lista = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(r => r.estrellas >= 1 && r.estrellas <= 5 && typeof r.texto === "string").sort((a, b) => (b.t || 0) - (a.t || 0));
+    const mia = lista.find(r => r.id === miId);
+    if (mia && !nota) { nota = mia.estrellas; pintaPick(); $("#rtexto").value = mia.texto; $("#rnombre").value = mia.nombre || ""; $("#rbtn").textContent = "Actualizar mi reseña"; }
+    pintaResenas(); listo();
+  }, err => { clearTimeout(timer); $("#rcount").textContent = "No se pudieron cargar las reseñas."; });
+  $("#rform").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("#rbtn").disabled) return;
+    $("#rbtn").disabled = true;
+    try {
+      await db.doc("resenas/" + miId).set({estrellas: nota, texto: $("#rtexto").value.trim().slice(0, 600), nombre: $("#rnombre").value.trim().slice(0, 40), version: ($("#newvt").textContent.match(/\d+\.\d+\.\d+/) || [""])[0], t: Date.now()});
+      $("#rmsg").textContent = "¡Gracias! Tu reseña ya está publicada."; $("#rbtn").textContent = "Actualizar mi reseña";
+    } catch (err) { $("#rmsg").textContent = "No se pudo publicar: puede que no tengas permiso para escribir en esta página."; }
+    listo();
+  });
+  $("#revs").addEventListener("click", async e => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    try { await db.doc("resenas/" + b.dataset.del).delete(); } catch (err) { $("#rmsg").textContent = "No se pudo quitar."; }
+  });
+})();
+
+fetch("base.json").then(async r => {
+  const reader = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $("#count").textContent = "Cargando la base de datos… " + Math.round(got / 1024) + " KB"; }
+  const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+  KB = JSON.parse(new TextDecoder().decode(all)); fill();
+}).catch(e => { $("#count").textContent = "No se pudo cargar la base de datos (" + e.message + ")."; });
+}
+</script>
+</body>
+</html>

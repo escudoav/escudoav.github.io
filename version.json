@@ -1,0 +1,50 @@
+{
+ "version": "3.3.0",
+ "fecha": "2026-12-14",
+ "archivo": "Instalar-Escudo.exe",
+ "tamano_mb": 44.3,
+ "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
+ "historial": [
+  {
+   "version": "3.3.0",
+   "fecha": "2026-12-14",
+   "titulo": "Escudo con IA propia",
+   "cambios": [
+    "Red neuronal entrenada con unos 250.000 programas reales (EMBER2024) que mira cada programa nuevo sin firma y reconoce familias de malware.",
+    "Segunda red que avisa si la web de descarga tiene pinta de peligrosa (las webs conocidas nunca se marcan).",
+    "Memoria personal: aprende al instante de lo que permites y de lo que pones en cuarentena, sin entrenar en segundo plano ni dar tirones.",
+    "Instalador con pantalla de carga: lo descarga y prepara todo y deja Escudo en el Escritorio.",
+    "Avisa cuando hay una versión nueva en esta web.",
+    "Y algo secreto para quien sepa buscarlo…"
+   ]
+  },
+  {
+   "version": "3.2.0",
+   "fecha": "2026-12-14",
+   "titulo": "Base de datos Escudo.A.V",
+   "cambios": [
+    "Base de datos con más de 130 familias de malware, 34 tipos y 60+ señales explicadas, dentro de la app y sin internet.",
+    "Alertas mucho más claras: si es virus confirmado o solo sospechoso, qué es, qué ha visto Escudo, cómo llega y qué hacer paso a paso.",
+    "35 reglas propias creadas desde la base, probadas con 16.501 programas de Windows sin ningún falso positivo."
+   ]
+  },
+  {
+   "version": "3.1.0",
+   "fecha": "",
+   "titulo": "Más detección, sin tocar tu inicio de Windows",
+   "cambios": [
+    "Desofuscado: descubre código escondido en Base64, comprimido, troceado o con símbolos y lo pasa a Microsoft Defender (AMSI).",
+    "Ya no desactiva programas del inicio de Windows."
+   ]
+  },
+  {
+   "version": "3.0.0",
+   "fecha": "",
+   "titulo": "Protección en capas",
+   "cambios": [
+    "Escudo antirransomware con archivos trampa, vigilancia de USB, de conexiones a servidores maliciosos y autoprotección.",
+    "PIN opcional y modo juego automático."
+   ]
+  }
+ ]
+}

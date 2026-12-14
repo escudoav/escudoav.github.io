@@ -543,7 +543,7 @@ function pintaResenas() {
     : '<div class="empty" style="grid-column:1/-1"><b style="color:#fde68a;font:700 20px Sora,sans-serif">Sé la primera persona en opinar</b><br>Elige tus estrellas arriba y cuéntanos qué tal te va con Escudo.</div>';
 }
 // En la web pública (GitHub Pages) las reseñas van con giscus: se guardan en las «Discussions» del repositorio
-const GISCUS = {repo: "escudoav/escudoav.github.io", repoId: "", category: "General", categoryId: ""};
+const GISCUS = {repo: "escudoav/escudoav.github.io", repoId: "R_kgDOWTpnlA", category: "General", categoryId: "DIC_kwDOWTpnlM4DNe7G"};
 function resenasGitHub() {
   $(".rtop").hidden = true; $("#revs").hidden = true; $("#gisc").hidden = false;
   if (!GISCUS.repoId || !GISCUS.categoryId) { $("#giscus-box").innerHTML = '<p class="msg">Las reseñas se activarán en unos minutos.</p>'; return; }

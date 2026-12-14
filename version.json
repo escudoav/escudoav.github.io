@@ -1,10 +1,20 @@
 {
- "version": "3.3.1",
+ "version": "3.3.2",
  "fecha": "2026-12-14",
  "archivo": "Instalar-Escudo.exe",
  "tamano_mb": 44.3,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "3.3.2",
+   "fecha": "2026-12-14",
+   "titulo": "Instalación como un programa de verdad",
+   "cambios": [
+    "Escudo se instala en la carpeta de programas de Windows y deja un acceso directo «Escudo» con su logo en el Escritorio y en el menú Inicio.",
+    "Ya no se pone dentro del Escritorio: con OneDrive salía con el icono en blanco.",
+    "Escudo IA Lab tiene su propio logo."
+   ]
+  },
   {
    "version": "3.3.1",
    "fecha": "2026-12-14",

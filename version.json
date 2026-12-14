@@ -1,10 +1,20 @@
 {
- "version": "3.3.0",
+ "version": "3.3.1",
  "fecha": "2026-12-14",
  "archivo": "Instalar-Escudo.exe",
  "tamano_mb": 44.3,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "3.3.1",
+   "fecha": "2026-12-14",
+   "titulo": "Sin sustos con Windows Defender",
+   "cambios": [
+    "Las reglas de detección se guardan cifradas: Windows Defender ya no las confunde con un virus (contienen trozos de miles de virus para poder reconocerlos).",
+    "El programa lleva su nombre, editor y versión, como cualquier programa de Windows.",
+    "La web explica paso a paso qué hacer si Windows avisa al instalarlo."
+   ]
+  },
   {
    "version": "3.3.0",
    "fecha": "2026-12-14",

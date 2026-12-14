@@ -129,6 +129,7 @@ details p{color:#c6d9cf}
 footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:min(520px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
+.pasos{color:#d7ebe1;padding-left:22px;margin:12px 0}.pasos li{margin:8px 0}.pasos b{color:#fff}
 dialog button{background:var(--g);color:#04140b;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;margin-top:10px}
 .loading{color:var(--mut);margin-top:14px}
 [hidden]{display:none!important}
@@ -361,7 +362,7 @@ textarea{background:#06100c;border:1px solid var(--line);color:var(--ink);border
   <ul class="req">
    <li>Windows 10 u 11 de 64 bits.</li>
    <li>Funciona junto a Microsoft Defender (no lo sustituye).</li>
-   <li>Al ser una versión de prueba sin firma digital, Windows puede avisar al abrirla: pulsa «Más información» y «Ejecutar de todas formas» solo si la bajaste de esta web.</li>
+   <li>Escudo es nuevo y aún no tiene firma digital de pago: si Windows avisa al abrirlo, pulsa «Más información» y «Ejecutar de todas formas» (solo si lo bajaste de esta web). Escudo no contiene ningún virus.</li>
    <li>Versión de prueba: no es 100 % exacta.</li>
   </ul>
  </div>
@@ -370,6 +371,19 @@ textarea{background:#06100c;border:1px solid var(--line);color:var(--ink);border
 <footer>
  <div class="in">Escudo.A.V · base de datos <span id="ver">—</span> · Versión de prueba con fines educativos y de protección personal. No garantiza detectar todas las amenazas. Los nombres de familias de malware se usan solo para identificarlas.</div>
 </footer>
+
+<dialog id="dlgok" aria-labelledby="dlgokt">
+ <h3 id="dlgokt">Tu descarga ha empezado</h3>
+ <p style="color:#c6d9cf;margin-top:10px">Escudo es nuevo y todavía no tiene una firma digital de pago, así que tu navegador o Windows pueden avisarte. <b style="color:#fff">Es normal y no significa que tenga un virus.</b> Así se instala:</p>
+ <ol class="pasos">
+  <li><b>Si el navegador avisa</b> («no se descarga habitualmente»): pulsa <b>Conservar</b>.</li>
+  <li><b>Abre «Instalar-Escudo.exe»</b> desde tus descargas.</li>
+  <li><b>Si sale «Windows protegió su PC»</b>: pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</li>
+  <li>Se abre la pantalla de carga: <b>espera a que termine</b> (unos minutos). Al final Escudo queda en tu Escritorio.</li>
+ </ol>
+ <p style="color:var(--mut);font-size:14px">Ese aviso de Windows desaparece solo cuando un programa ya lo han descargado muchas personas sin problemas.</p>
+ <form method="dialog"><button>Entendido</button></form>
+</dialog>
 
 <dialog id="dlg">
  <h3>Descarga casi lista</h3>
@@ -381,6 +395,12 @@ textarea{background:#06100c;border:1px solid var(--line);color:var(--ink);border
 {
 // Enlace del .exe: pon aquí la dirección cuando lo subas (por ejemplo a GitHub Releases).
 let DESCARGA = "";
+function descargar() {
+  if (!DESCARGA) { $("#dlg").showModal(); return; }
+  const a = document.createElement("a");
+  a.href = DESCARGA; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+  $("#dlgok").showModal();
+}
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -388,7 +408,7 @@ const GRUPOS = {todos:"Todas", ladrones:"Ladrones de datos", rat:"Control remoto
 let KB = null, grupo = "todos", shown = 24, list = [];
 
 for (const b of document.querySelectorAll("[data-dl]")) b.addEventListener("click", () => {
-  if (DESCARGA) location.href = DESCARGA; else $("#dlg").showModal();
+  descargar();
 });
 
 const dots = n => '<span class="dots" aria-label="Peligro ' + n + ' de 5">' + [1,2,3,4,5].map(i => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("") + "</span>";
@@ -521,7 +541,7 @@ fetch("version.json").then(r => r.json()).then(v => {
   $("#newv").hidden = false;
   $("#vers").innerHTML = (v.historial || []).map((h, i) => '<article class="ver' + (i ? "" : " top") + '"><div><b>' + esc(h.version) + "</b><small>" + (i ? "" : "La más nueva · ") + esc(fmtFecha(h.fecha)) + "</small></div><div><h3>" + esc(h.titulo) + "</h3>" + ul(h.cambios) +
     (i ? "" : '<button class="dl" data-dl type="button"><span>Descargar ' + esc(v.archivo || "Escudo") + "<small>Versión " + esc(v.version) + (v.tamano_mb ? " · " + esc(v.tamano_mb) + " MB" : "") + "</small></span></button>") + "</div></article>").join("");
-  for (const b of document.querySelectorAll("#vers [data-dl]")) b.addEventListener("click", () => { if (DESCARGA) location.href = DESCARGA; else $("#dlg").showModal(); });
+  for (const b of document.querySelectorAll("#vers [data-dl]")) b.addEventListener("click", descargar);
 }).catch(() => { $("#vers").innerHTML = '<p class="loading">No se pudo cargar la lista de versiones.</p>'; });
 
 // ---- reseñas reales (se guardan en la base de datos de la página; nunca hay reseñas inventadas)

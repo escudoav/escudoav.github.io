@@ -1,10 +1,22 @@
 {
- "version": "3.3.2",
+ "version": "3.3.3",
  "fecha": "2026-12-14",
  "archivo": "Instalar-Escudo.exe",
  "tamano_mb": 44.3,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "3.3.3",
+   "fecha": "2026-12-14",
+   "titulo": "Análisis mucho más rápido",
+   "cambios": [
+    "Los mods y comprimidos se analizan de una vez en lugar de archivo por archivo, y se saltan texturas y sonidos (no se ejecutan).",
+    "Lo que ya se analizó y estaba limpio no se repite, aunque esté en otra carpeta (por ejemplo, el mismo mod en varias instancias de Minecraft).",
+    "Si cierras un análisis a medias, lo ya revisado se guarda.",
+    "Los archivos de OneDrive que están solo en la nube no se descargan en los análisis automáticos.",
+    "Los análisis que lanzas tú van sin pausas."
+   ]
+  },
   {
    "version": "3.3.2",
    "fecha": "2026-12-14",

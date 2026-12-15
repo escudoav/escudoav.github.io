@@ -1,10 +1,23 @@
 {
- "version": "3.3.3",
+ "version": "3.4.0",
  "fecha": "2026-12-14",
  "archivo": "Instalar-Escudo.exe",
- "tamano_mb": 44.3,
+ "tamano_mb": 49.2,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "3.4.0",
+   "fecha": "2026-12-14",
+   "titulo": "Más inteligencia: IA 2, huellas difusas y 163 familias",
+   "cambios": [
+    "IA de programas versión 2: el doble de grande, entrenada con 354.000 programas (Win32, Win64 y un año de .NET). Detecta el 94 % del malware nuevo con 1 falsa alarma de cada 100, y reconoce 64 familias.",
+    "Huellas difusas (TLSH): compara cada programa nuevo con 140.000 huellas de malware catalogado (2.991 familias) y reconoce variantes modificadas.",
+    "32 familias nuevas en la base de datos (163 en total): ladrones de Discord como Umbral o Doenerium, XenoRAT, SamSam, VirLock, webshells, infectores de archivos y más.",
+    "La alerta explica también los nombres genéricos que usan los antivirus (como «Wacatac»).",
+    "Escudo IA Lab muestra la huella difusa de cada programa que analizas.",
+    "Todo listo para firmar el instalador con un certificado digital."
+   ]
+  },
   {
    "version": "3.3.3",
    "fecha": "2026-12-14",

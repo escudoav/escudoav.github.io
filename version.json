@@ -1,10 +1,22 @@
 {
- "version": "3.4.0",
- "fecha": "2026-12-14",
+ "version": "3.4.1",
+ "fecha": "2026-12-16",
  "archivo": "Instalar-Escudo.exe",
  "tamano_mb": 49.2,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "3.4.1",
+   "fecha": "2026-12-16",
+   "titulo": "Análisis rápido 15 veces más rápido",
+   "cambios": [
+    "Equipos de trabajadores: programas, mods y comprimidos, y documentos se analizan a la vez, cada uno a su ritmo.",
+    "La IA tiene su propio proceso, así que no frena al resto del análisis.",
+    "Los mods ya no se mandan enteros a Microsoft Defender (tardaba ~7 s cada uno): se analiza lo de dentro.",
+    "Ahora también abre el .jar que va dentro de un .zip y detecta lo que esconda.",
+    "Medido en un PC real: el análisis rápido pasó de ~27 minutos a menos de 2, y la segunda vez tarda 1,5 segundos."
+   ]
+  },
   {
    "version": "3.4.0",
    "fecha": "2026-12-14",

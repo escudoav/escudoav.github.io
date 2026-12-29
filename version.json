@@ -1,10 +1,25 @@
 {
- "version": "3.4.1",
- "fecha": "2026-12-16",
+ "version": "4.0.0",
+ "fecha": "2026-12-29",
  "archivo": "Instalar-Escudo.exe",
- "tamano_mb": 49.2,
+ "tamano_mb": 49.3,
  "descarga": "https://escudoav.github.io/descargas/Instalar-Escudo.exe",
  "historial": [
+  {
+   "version": "4.0.0",
+   "fecha": "2026-12-29",
+   "titulo": "Mucho más difícil de engañar",
+   "cambios": [
+    "Actualizaciones firmadas: Escudo solo acepta bases de datos e IA firmadas con la clave de su autor. Si alguien hackeara la web, Escudo rechazaría lo que pusiera.",
+    "Las memorias de Escudo (lo que ya está limpio, lo que aprendió la IA) van cifradas y selladas: un virus no puede apuntarse como «de confianza».",
+    "Lo ya revisado se vuelve a comparar con las firmas de virus nuevas, y un análisis a fondo ya no se fía de uno rápido.",
+    "Comprimidos y mods: un archivo roto, miles de archivos de relleno o un ZIP dentro de otro ya no esconden al malo.",
+    "Detecta programas inflados a cientos de MB, programas disfrazados de imagen dentro de un mod y firmas digitales con código escondido.",
+    "Autoprotección reforzada: ajustes con segunda copia, cuarentena sellada, procesos de análisis protegidos y PIN que se bloquea cada vez más tiempo.",
+    "El antirransomware ya no se fía del nombre del programa: comprueba que sea de verdad de Windows o esté firmado.",
+    "Menos falsas alarmas: las extensiones del navegador ya no se confunden con scripts peligrosos de Windows."
+   ]
+  },
   {
    "version": "3.4.1",
    "fecha": "2026-12-16",
